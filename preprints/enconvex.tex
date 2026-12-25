@@ -1,0 +1,83 @@
+\magnification=\magstep1
+\baselineskip = 6mm
+
+\def\C{{\bf C}}
+\def\R{{\bf R}}
+\def\Z{{\bf Z}}
+\def\T{{\bf T}}
+
+\def\modo#1{\left|#1\right|}
+\def\normo#1{\left\|#1\right\|}
+\def\sign{\mathop{\hbox{\rm sign}}}
+\def\Proof{\noindent {\bf Proof:}\ \ }
+\def\Proofof #1:{\noindent {\bf Proof of #1:}\ \ }
+\def\qed{\par\hfill QED\bigskip}
+
+\long\def\noprint#1{}
+
+A function $U:\R^n \times \R^n \to \R$ is said to be {\it equal-norm
+convex} if for all $a,b,c,d \in \R^n$ with $\modo c = \modo d$ that
+the map $t \mapsto U(a+tc,b+td)$ is convex.  By using convolutions, we may
+suppose that $U$ is smooth.
+
+We write $\nabla_1 U$ to mean differentiation in the first coordinate,
+and $\nabla_2 U$ to mean differentiation in the second coordinate.
+
+\proclaim Theorem.  If $g:(0,\infty) \to \C$ is $C^1$ with compact support,
+and if $u = g(r) e^{\pm i \theta}$, and if $U:\C\times \C\to\R$ is
+equal-norm convex with $U(0,0) = 0$, then
+$$ \int_\C U(\partial_{\bar z} u, \partial_z u) \, dm \ge 0 .$$
+
+From this result one can derive $L_p$ estimates, weak $(1,1)$ estimates,
+and $L_\infty$-exponential type estimates using ideas of Burkholder.
+
+In order to show this result, let us start with the following result.
+
+\proclaim Lemma 1.  If $U:\R^n \times \R^n \to \R$ is equal norm
+convex, and if $\nabla_1 U(0,y) = 0$, and if $U(0,y) = L(y)$, then
+$$ U(x,y) \ge L(x+y) - x\cdot \nabla L(y) .$$
+
+\Proof:
+$$ U(x,y) \ge U(0,x+y) + x \cdot \nabla_1 U(0,x+y)
+   - x \cdot \nabla_2 U(0,x+y) .$$
+\qed
+
+Consider for example $U(x,y) = ((p^*-1) \modo x - \modo y)(\modo x + \modo y)
+^{p-1}$.  Then this satisfies the hypthesis for $p \ge 2$ and hence
+$U(x,y) \ge ((p^*-1) x - y) \cdot (x+y) \modo{x+y}^{p-2}$.  If $1 < p
+\le 2$, then $U(y,x)$ satisfies the hypothesis, and the same conclusion
+holds.
+
+\proclaim Lemma 2.  Suppose that $U:\R^n \times \R^n \to \R$ is equal norm
+convex, and that $\nabla_1 U(0,y) = 0$, and that $U(0,0) = 0$.  
+Suppose also that
+$g:(0,\infty) \to \R^n$ is $C^1$ with compact support.  Then
+$$ \int_0^\infty U(g'(r) - g(r)/r,-g'(r)-g(r)/r) r \, dr \ge 0 .$$
+
+\Proof:
+$$ \eqalignno{
+   r U(g'(r) - g(r)/r,-g'(r)-g(r)/r)
+   &\ge
+   r (L(-2g(r)/r) - (g'(r) - g(r)/r) \cdot \nabla L(-2g(r)/r)) \cr
+   &=
+   {d\over dr} \left( {r^2\over 2} L(-2g(r)/r) \right) . \cr } $$
+\qed
+
+\Proofof Theorem:  By symmetry let us consider only the case
+$$ u = g(r) e^{i \theta} .$$
+Then
+$$ \eqalignno{
+   \partial_z u &= g'(r) + g(r)/r \cr
+   \partial_{\bar z} u &= (g'(r) - g(r)/r) e^{2i \theta} . \cr } $$
+Write 
+$$ V(x,y) = U(e^{2 i \theta} x,y) + U(-e^{2 i \theta} x,y) $$  
+Then $V$ is equal-norm convex with
+$\nabla_1 V(0,y) = 0$ and $V(0,0) = 0$.  Apply Lemma~2 and integrate over
+$\theta$, and the result follows.
+\qed
+
+
+
+
+
+\bye
