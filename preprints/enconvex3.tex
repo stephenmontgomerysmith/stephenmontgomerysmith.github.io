@@ -1,0 +1,414 @@
+\documentclass[12pt,reqno]{amsart}
+
+%\usepackage{fullpage}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\begin{document}
+
+\title{Evidence for conjectures regarding the Beurling-Ahlfors Transform}
+
+\author{Stephen Montgomery-Smith}
+
+\begin{abstract}  The Beurling-Ahlfors Tranform $B$ takes suitably bounded functions on $\mathbb C$ to functions on $\mathbb C$ via the formula 
+$\widehat{Bf}(\zeta) = (\zeta / \bar \zeta) \hat f(\zeta)$.
+A long standing conjecture states that for $1 < p < \infty$, the operator norm on $L_p(\mathbb C)$ is $\max\{p, p/(p-1)\}$.  This paper provides evidence supporting an even stronger conjecture involving what we shall call equal-norm-convex functions, which are related to the concept of rank-one-convex functions.  This paper should be regarded as a continuation of earlier work with Al Baernstein \cite{baernstein-montgomery-smith}.
+\end{abstract}
+
+\maketitle
+
+The Beurling-Ahlfors operator is defined upon $L_2(\mathbb C)$ by the
+multiplier
+\begin{equation}
+\widehat{Bf}(\zeta) = {\zeta \over \bar\zeta} \hat f(\zeta) .
+\end{equation}
+This operator plays an important role in the study of quasiconformal
+mappings in two dimensions.  By adapting the usual theorems from 
+singular integrals, it can be shown that $B$ extends to a bounded operator
+on $L_p(\mathbb C)$ for $1<p<\infty$.
+
+The goal here is to obtain the best constant for the norm of the operator
+on $L_p(\mathbb C)$, that is, we are looking for the least number $c_p$ such that
+${\|Bf\|}_p \le c_p {\|f\|}_p$.  Iwaniec \cite{iw} showed that
+$c_p$ is at least $(p^*-1)$, where $p^* = \max\{p,p/(p-1)\}$, 
+and conjectured that this last quantity is the actual value of $c_p$.
+
+This conjecture, and related conjectures are important for several
+reasons.
+Firstly, a positive solution
+to this problem would solve affirmatively a conjecture of Gehring and Reich
+\cite{gere}
+concerning the area distortion of quasiconformal maps.  This
+last problem was recently solved by Astala \cite{as} (see also \cite{erha}).
+Thus Iwaniec's conjecture can be seen as a strengthening of Astala's result.
+
+Secondly, there is a broader problem concerning rank one functions
+that we will shortly describe, whose positive solution would imply
+the solution to Iwaniec's conjecture.  This problem, stated by
+Dacorogna \cite{da} is easily stated, but very resistant to either
+a proof or counterexample.  This problem arose out of studying elasticity
+and variational methods.  The connection between the two problems is
+via methods obtained by Burkholder \cite{bu} for obtaining best constants
+for martingale inequalities.
+
+Thirdly, exponential estimates of the tail distribution for $Bf$
+would also arise from the positive solution to the rank one conjecture.
+
+Fourthly, if this problem can be solved, then it is likely that these
+methods will apply to the higher dimensional Beurling Ahlfors operators 
+defined by Donaldson and Sullivan \cite{dosu} (see also Ba\~nuelos
+and Lindeman II \cite{bali}).  In that case, one will obtain $(1,1)$
+weak type estimates whose constants do not depend upon dimension.
+As a consequence, one would obtain such estimates for compositions
+of any two Reisz transforms, representing a breakthrough in singular
+integrals.
+
+There are several ways to understand the Beurling-Ahlfors operator.
+For example, one has the formula
+$$ B = R_1^2 - R_2^2 + 2iR_1 R_2 ,$$ 
+where $R_1$ and $R_2$
+are the two Reisz transforms on $\mathbb R^2$ (here we identify $\mathbb R^2$ with
+$\mathbb C$).  Using this formula, and using ideas of Gundy and Varopoulos \cite{guva}
+and Burkholder \cite{bu}, Ba\~nuelos and 
+Wang \cite{bawa} were
+able to show that $c_p \le 4 (p^*-1)$.  (Ba\~nuelos
+and Lindeman II \cite{bali} were able to reduce this value slightly.)
+Central to their
+approach was the use of stochastic integrals, and conditional expectations.
+The problem with their approach is that
+a conditional expectation is hardly ever norm preserving on 
+$L_p$.
+
+Another way to understand the Beurling-Ahlfors operator is to see that if 
+$u:\mathbb R^2 \to \mathbb C$ is differentiable with compact support, then
+if $\partial u = f$, then $\bar\partial u = Bf $.  Here
+\begin{eqnarray*}
+  \partial u     &=& {\textstyle {1\over2}} (u_x - i u_y) \\
+  \bar\partial u &=& {\textstyle {1\over2}} (u_x + i u_y), 
+\end{eqnarray*}
+$x$ and $y$ represent the first and second coordinate of a point
+in $\mathbb R^2$, and $u_x$ and $u_y$ represent the partial derivatives
+of $u$ with respect to $x$ and $y$ respectively.  It is precisely
+this property that makes the Beurling-Ahlfors operator so useful to
+the study of quasi-conformal maps.
+In this way, Iwaniec's conjecture can be rewritten as follows.
+
+\begin{conjecture}[Iwaniec's Conjecture]
+If $u:\mathbb C\to\mathbb C$ is smooth and compactly supported, then
+$$ {\|\bar\partial u\|}_p \le (p^*-1) {\|\partial u\|}_p .$$
+\end{conjecture}
+
+\noindent
+One possible approach to solving this problem is to apply methods of Burkholder
+\cite{bu}, where he obtains $(p^*-1)$ as the best constant for certain
+martingale inequalities.  The approach is to consider the functions
+$$ U_p(x,y) = ((p^*-1)|x| - |y|)(|x| + |y|)^{p-1} ,$$
+where $x$ and $y$ are elements of some Hilbert space.  Burkholder shows
+that 
+$$ U_p(x,y) \le \alpha_p ((p^*-1)^p|x|^p - |y|^p) ,$$
+where $\alpha_p>0$ depends only upon $p$
+(and indeed is given by an explicit formula).
+Hence it is sufficient to show that
+$$ \int_{\mathbb R^2} U_p(\partial u, \bar\partial u) \, dx \, dy \ge 0 .$$
+In order to prove this last inequality, one hopes to use the other
+property noticed by Burkholder, that $U_p$ is {\em equal norm convex}.
+That is, if $|u| = |v|$, then the map
+$$ t \mapsto U_p(x+tu,y+tv) $$
+is a convex function.  Thus we have the following conjecture.
+
+\begin{conjecture}[Equal-Norm Conjecture]  Suppose that
+$U(x,y)$ is equal norm convex with $U(0,0) = 0$.
+Suppose that $u:\mathbb C\to\mathbb C$ is smooth and compactly supported.
+Then
+$$ \int_{\mathbb R^2} U(\partial u, \bar\partial u) \, dx \, dy \ge 0 .$$
+\end{conjecture}
+
+\noindent
+In fact, Burkholder considers several equal norm convex functions.
+For example
+$$ L(x,y) = \begin{cases}
+  |x|^2 - |y|^2 & \text{if $|x| + |y| < 1$} \\
+  2 |x| - 1 & \text{if $|x| + |y| \ge 1$} \end{cases} $$
+is used to demonstrate $(1,1)$ weak type inequalities.  In fact, this
+function, and its related equal norm convex function 
+$$ \tilde L(x,y) = L(y,x) + |x|^2 - |y|^2 $$
+are related to $U_p$ via the formulae:
+$$ U_p(x,y) = \begin{cases}
+   \displaystyle
+   \beta_p \int_0^\infty t^{p-1} L(x/t,y/t) \, dt & \text{if $1<p<2$} \\
+   \displaystyle
+   \beta_p \int_0^\infty t^{p-1} \tilde L(x/t,y/t) \, dt & \text{if $p>2$} , \end{cases} $$
+where $\beta_p$ depends only upon $p$ (and may be expressed explicitly).
+Thus, in order to solve Iwaniec's conjecture, it is sufficient to
+show the equal norm conjecture for $U = L$, or equivalently, for
+$U = \tilde L$.
+
+In joint work with Al~Baernstein \cite{baernstein-montgomery-smith}, 
+the principal investigator has shown
+some of these conjectures in special cases.  The equal norm
+conjecture has been shown in the case when
+$$ u(z) = f(r) \exp(\pm i \theta) $$
+where $z = r e^{i\theta}$ is the expression of a complex number in polar
+coordinates, and $f$ is a suitably bounded function.  For the special
+case $U = U_p$, the equal norm conjecture has been shown for a wider
+variety of functions, for example, when $u$ is harmonic on
+$\mathbb C \setminus \{ |z| = 1 \}$, and when 
+$u(z) = F(f(r) \exp(i \theta))$, where either $F$ or $\bar F$ is
+a holomorphic function.
+
+A related conjecture, stated by Dacorogna \cite{da},
+is the following.  A function $V:\mathbb R^{m\times n} \to \mathbb R$ is called
+{\em rank one convex\/} if for all vectors
+$u_1,\dots,u_m,v_1,\dots,v_m \in \mathbb R^n$ such that the matrix
+$[v_1,\dots,v_m]$ is rank one, one has that the function
+$$ t \mapsto V(u_1+t v_1,\dots,u_m+t v_m) $$
+is convex.  A function $V:\mathbb R^{m\times n} \to \mathbb R$ is called
+{\em quasi-convex\/} if whenever $f_1,\dots,f_m:\mathbb R^n \to \mathbb R$
+are compactly supported smooth functions, and $w_1,\dots,w_m \in \mathbb R^n$, then
+$$ \int_{\mathbb R^n} V(w_1+\nabla f_1,\dots,w_m+\nabla f_m) 
+   - V(w_1,\dots,w_m) \, d^n x \ge 0 .$$
+
+\begin{conjecture}[Rank One Conjecture]
+Every rank one convex function $V:\mathbb R^{m\times n} \to \mathbb R$
+is quasi-convex.
+\end{conjecture}
+
+It is known that the conjecture is false if $m \ge 3$
+\cite{sv}, or if $m = 2$ and $n$ is sufficiently large \cite{cassese}.  Clearly it is true if $m=1$.  
+Thus remains the case $m=2$ and $n$ small.  In fact, it is an easy matter
+to see that the case $m=n=2$ is equivalent to the
+equal norm conjecture.  (This follows because two complex
+numbers $a$ and $b$ are parallel if and only if 
+$|a+ib| =  |a-ib|$.)
+
+A function $U:\mathbb C \times \mathbb C \to \mathbb R$ is said to be \emph{equal-norm-convex} if it is continuous, and for all $a,b,c,d \in \mathbb R^n$ with $|c| = |d|$ that
+the map $t \mapsto U(a+tc,b+td)$ is convex.
+
+A function $V:\mathbb C \times \mathbb C \to \mathbb R$ is said to be \emph{rank-one-convex} if it is continuous, and for all $a,b,c,d \in \mathbb R^n$ with $c \parallel d$ that
+the map $t \mapsto V(a+tc,b+td)$ is convex.
+
+Note
+\begin{multline}
+\label{rank one equal norm equiv}
+\text{$(a,b) \mapsto U(a,b)$ is equal-norm-convex} \\ \Leftrightarrow \text{$(a,b) \mapsto U(\tfrac12(a+b), \tfrac1{2i}(a-b))$ is rank-one-convex.}
+\end{multline}
+equivalently
+\begin{multline}
+\label{rank one equal norm equiv 2}
+\text{$(a,b) \mapsto V(a,b)$ is rank-one-convex} \\ \Leftrightarrow \text{$(a,b) \mapsto V(a+ib, a-ib)$ is equal-norm-convex.}
+\end{multline}
+
+A well known conjecture is the following.
+
+\begin{conjecture}
+\label{conj rank one}
+If $u:\mathbb C \to \mathbb C$ is smooth with compact support, and if $U:\mathbb C \times \mathbb C \to \mathbb R$ is rand-one-convex with $U(0,0) = 0$, then
+$$ \int_\mathbb C U\bigl(\nabla f, \nabla g\bigr) \, dz \ge 0 .$$
+\end{conjecture}
+
+It immediately follows by statements~\eqref{rank one equal norm equiv} and~\eqref{rank one equal norm equiv 2} that the following conjecture is equivalent.
+
+\begin{conjecture}
+\label{conj equal norm}
+If $f, g:\mathbb C \to \mathbb C$ are smooth with compact support, and if $U:\mathbb C \times \mathbb C \to \mathbb R$ is equal-norm-convex with $U(0,0) = 0$, then
+$$ \int_\mathbb C U\bigl(\partial_{\bar z} u(z), \partial_z u(z)\bigr) \, dz \ge 0 .$$
+\end{conjecture}
+
+By using convolution mollification's, we may
+suppose that $U$ is smooth.
+
+We write $\nabla_1 U$ to mean differentiation in the first coordinate,
+and $\nabla_2 U$ to mean differentiation in the second coordinate.  Complex numbers will always be $z = x + iy = r e^{i\theta}$.
+
+\begin{conjecture}
+\label{conj main}
+If $g:(0,\infty) \to \mathbb C$ is $C^1$ with compact support, $m \in \mathbb Z$,
+$u(re^{i\theta}) = g(r) e^{i m \theta}$, and $U:\mathbb C\times \mathbb C\to\mathbb R$ is
+equal-norm-convex with $U(0,0) = 0$, then
+$$ \int_\mathbb C U\bigl(\partial_{\bar z} u(z), \partial_z u(z)\bigr) \, dz \ge 0 .$$
+\end{conjecture}
+
+From this result one could derive $L_p$ estimates, weak $(1,1)$ estimates,
+and $L_\infty$-exponential type estimates using ideas of Burkholder.
+
+First some formulas.
+\begin{align*}
+\partial_z u(z) &= \frac12 \left(\frac{\partial u}{\partial x} - i \frac{\partial u}{\partial y} \right) = \frac12 e^{-i\theta} \left(\frac{\partial u}{\partial r} - \frac ir \frac{\partial u}{\partial \theta}\right) ,\\
+\partial_{\bar z} u(z) &= \frac12 \left(\frac{\partial u}{\partial x} + i \frac{\partial u}{\partial y} \right) = \frac12 e^{i\theta} \left(\frac{\partial u}{\partial r} + \frac ir \frac{\partial u}{\partial \theta}\right) .
+\end{align*}
+Hence if $u(re^{i\theta}) = g(r) e^{i m \theta}$, then
+\begin{align*}
+\partial_z u(z) &= \frac12 e^{i(m-1)\theta} \left(g'(r) + \frac{m g(r)}r\right) ,\\
+\partial_{\bar z} u(z) &= \frac12 e^{i(m+1)\theta} \left(g'(r) - \frac{m g(r)}r\right) .
+\end{align*}
+
+In order to show this result, let us start with the following result.
+
+\begin{lemma}  If $U:\mathbb R^n \times \mathbb R^n \to \mathbb R$ is equal-norm-convex, if $\nabla_1 U(0,b) = 0$, and if $U(0,b) = L(b)$, then
+$$ U(a,b) \ge L(a+b) - a\cdot \nabla L(a+b) .$$
+\end{lemma}
+
+\begin{proof}
+Since the map $t \mapsto U(a-ta, b+tb)$ is convex, we have that
+$$ U(a,b) \ge U(0,a+b) + a \cdot \nabla_1 U(0,a+b)
+   - a \cdot \nabla_2 U(0,a+b) .$$
+\end{proof}
+
+\begin{lemma}
+\label{special case}
+Suppose that $U:\mathbb R^n \times \mathbb R^n \to \mathbb R$ is equal-norm-convex, and that $\nabla_1 U(0,b) = 0$, and that $U(0,0) = 0$.  
+Suppose also that
+$g:(0,\infty) \to \mathbb R^n$ is $C^1$ with compact support.  Then
+$$ \int_0^\infty U\left(g'(r) - \frac{g(r)}r,-g'(r) - \frac{g(r)}r\right) r \, dr \ge 0 .$$
+\end{lemma}
+
+\begin{proof}
+\begin{align*}
+   &r U \left(g'(r) - \frac{g(r)}r,-g'(r) - \frac{g(r)}r\right) \\
+   &\ge
+   r \left(L\left(-2\frac{g(r)}r\right) - \left(g'(r) - \frac{g(r)}r\right) \cdot \nabla L\left(-2\frac{g(r)}r\right)\right) \\
+   &=
+   \frac{d}{dr} \left( \frac{r^2}{2} L\left(-2\frac{g(r)}r\right) \right) .
+\end{align*}
+\end{proof}
+
+\begin{theorem}
+Conjecture~\ref{conj main} is true for $ m = \pm 1$ or $m = 0$.
+\end{theorem}
+
+\begin{proof}
+Let us first consider the case $ m = 1 $.
+Then
+\begin{align*}
+   \partial_z u &= \frac12 \left(g'(r) + \frac{g(r)}r \right) \\
+   \partial_{\bar z} u &= \frac12 e^{2i \theta} \left(g'(r) - \frac{g(r)}r\right) .
+\end{align*}
+Write 
+$$ V(x,y) = U(\tfrac12 e^{2 i \theta} x, - \tfrac12 y) + U( - \tfrac12 e^{2 i \theta} x, - \tfrac12 y) $$  
+Then $V$ is equal-norm-convex with
+$\nabla_1 V(0,y) = 0$ and $V(0,0) = 0$.  Apply Lemma~\ref{special case} and integrate over
+$\theta$, and the result follows.
+
+The case $ m = -1 $ follows by considering
+$$ U (\partial_{\bar z} u, \partial_z u) =
+\tilde U(\overline{\partial_z u}, \overline{\partial_{\bar z} u})
+=
+\tilde U(\partial_{\bar z} \bar u, \partial_z \bar u) , $$
+where
+$$ \tilde U(a,b) = U(\bar b, \bar a) .$$
+
+The case $m = 0$ comes from noting that
+$$ \int_{0}^{2\pi} U\left(\tfrac12 e^{i\theta} g'(r), \tfrac12 e^{i\theta} g'(r)\right) \, d\theta
+= \int_{0}^{2\pi} U\left(-\tfrac12 e^{i\theta} g'(r), -\tfrac12 e^{i\theta} g'(r)\right) \, d\theta $$
+using the substitution $\theta \mapsto \theta+\pi$, and then seeing that
+$$ U\left(\tfrac12 e^{i\theta} g'(r), \tfrac12 e^{i\theta} g'(r)\right) + U\left(-\tfrac12 e^{i\theta} g'(r), -\tfrac12 e^{i\theta} g'(r)\right) \ge U(0,0) .$$
+
+\end{proof}
+
+We will say that an equal-norm-convex function $U(\mathbb R^n,\mathbb R^n) \to \mathbb R$ is \emph{good} if whenever $L(b) = U(0,b)$, then
+$$ L(b) - \tfrac12 b \cdot \nabla L(b) \ge 0 .$$
+
+For example, consider the functions
+\begin{align*}
+\Psi(a,b) &= \begin{cases} |a|^2 - |b|^2 & \text{if $|a|+|b| \le 1$} \\
+                          2|a| - 1 & \text{if $|a|+|b| > 1$} \end{cases} \\
+\Phi_p(a,b) &= \begin{cases} \bigl((p-1)|a| - |b|\bigr)\bigl(|a|+|b|)^{p-1} & \text{if $2 \le p < \infty$}\\
+\bigl(p(p-1)^{-1}|a| - |b|\bigr)\bigl(|a|+|b|)^{p-1} & \text{if $1 < p < 2$} \end{cases}
+\end{align*}
+Although these functions are not differentiable, any suitable mollifications of $\Phi_p(b,a)$ for $1 < p \le 2$, $\Phi_p(a,b)$ for $2 \le p < \infty$, and $\Psi(b,a)$ are good, equal-norm-convex functions.
+
+\begin{lemma}
+\label{special case 2}
+Suppose that $U:\mathbb R^n \times \mathbb R^n \to \mathbb R$ is a good equal-norm-convex, and that $\nabla_1 U(0,b) = 0$, and that $U(0,0) = 0$.  
+Suppose also that
+$g:(0,\infty) \to \mathbb R^n$ is $C^1$ with compact support.  Then for all $m \in \mathbb Z$, $|m| > 1$, we have
+$$ \int_0^\infty U\left(g'(r) - \frac{mg(r)}r,-g'(r) - \frac{mg(r)}r\right) r \, dr \ge 0 .$$
+\end{lemma}
+
+\begin{proof}
+\begin{align*}
+   &r U \left(g'(r) - \frac{mg(r)}r,-g'(r) - \frac{mg(r)}r\right) \\
+   &\ge
+   r \left(L\left(-2\frac{mg(r)}r\right) - \left(g'(r) - \frac{mg(r)}r\right) \cdot \nabla L\left(-2\frac{mg(r)}r\right)\right) \\
+   &=
+   \frac{d}{dr} \left( \frac{r^2}{2m} L\left(-2\frac{mg(r)}r\right) \right) \\
+   &\phantom{{}={}} + r \frac{m-1}m \left(L\left(-2\frac{mg(r)}r\right) + \frac{mg(r)}r \cdot \nabla L\left(-2\frac{mg(r)}r\right)\right) .
+\end{align*}
+\end{proof}
+
+\begin{theorem} Conjecture~\ref{conj main} is true for all $m \in \mathbb Z$ if $U$ is good.
+\end{theorem}
+
+This is enough to derive $L_p$ estimates, and weak $(1,1)$ estimates using ideas of Burkholder.  I should check to see if this is good enough to derive $L_\infty$-exponential type estimates.
+
+\begin{proof}
+We only need to consider the cases $|m| > 1$.  In order to apply Lemma~\ref{special case 2}, we only need to show that the function
+$$ V(a,b) = \int_0^{2\pi} U\left(\tfrac12 e^{(m+1)\theta} a, \tfrac12 e^{(m-1)\theta} b\right) \, d\theta $$
+satisfies $\nabla_1 V(0,b) = 0$.  This follows easily from the identity
+$$ V(a,b) = \frac1{|m+1|} \sum_{k=1}^{|m+1|} V\left(a, \exp\left(2 \pi i \tfrac{(m-1)k}{m+1} \right)b \right) $$
+which follows by making the substitution $\theta \mapsto \theta + 2 \pi \tfrac{k}{m+1}$ in the integral definition of $V$.
+
+\end{proof}
+
+\section*{End note}
+
+The author does not intend to publish this in a peer reviewed journal, since he is retired.  For this reason, little effort has been made to search the recent literature.  But if anyone contacts the author asking to have a reference added, he will make every consideration.
+
+
+\begin{thebibliography}{99}
+
+
+
+
+
+
+\bibitem{as} K.~Astala, Area distortion of quasiconformal mappings,
+{\em Acta Math., {\bf 173}, (1994), 37--60.}
+
+\bibitem{baernstein-montgomery-smith} Al Baernstein and Stephen Montgomery-Smith, Some conjectures about integral means of $\partial f$ and $\bar\partial f$. Complex Analysis and Differential Equations, edited by C.Kiselman, Acta Universitatis Upsaliensis C., Volume 64 (1999), 92-109.
+
+\bibitem{bali} R.~Ba\~nuelos and A.~Lindeman~II, A martingale study
+of the Beurling-Ahlfors Transform in $\mathbb R^n$, {\em 
+J.\ Funct.\ Anal., {\bf 145},  (1997), 224--265.} 
+
+\bibitem{bawa} R.~Ba\~nuelos and G.~Wang, Sharp inequalities for
+martingales with applications to the Beurling-Ahlfors and
+Reisz Transforms, {\em Duke Math.\ J., {\bf 80}, (1995), 575--600.}
+
+\bibitem{bu} D.L.~Burkholder, Explorations in martingale theory and its 
+applications, {\em Ecole dEt\'e de Probabilit\'es de Saint-Flour XIX,
+Lecture nots in Math.\ {\bf 1464}, Springer, Berlin, (1989), 1--66.}
+
+\bibitem{cassese} Gabriele Cassese, A solution to Morrey's problem in $\mathbb R^{2 \times m}$, 	arXiv:2608.03488.
+
+\bibitem{da} B.~Dacorogna, {\em Direct methods in the calculus of variations},
+Applied mathematical sciences {\bf 78}, Springer-Verlag, 1989.
+
+\bibitem{dosu} S.~Donaldson and D.~Sullivan, Quasiconformal 4-manifolds,
+{\em Acta.\ Math., {\bf 163}, (1989), 181--252.}
+
+\bibitem{erha} A.~Eremenko and D.H.~Hamilton, On the Area distortion by
+quasiconformal mappings, {\em Proc.\ A.M.S., {\bf 123}, (1995), 2793--2797.}
+
+\bibitem{gere} F.W.~Gehring and E.~Reich, Area distortion under quasiconformal
+mappings, {\em Ann.\ Acad.\ Sci.\ Fenn.\ Ser.\ A I Math., {\bf 388}, (1966),
+1--14.}
+
+\bibitem{geiss-et-al} S. Geiss, Stephen Montgomery-Smith and E. Saksman, On singular integral and martingale transforms. Transactions of the American Math Society, 362, (2010), 553-575.
+
+\bibitem{guva} R.F.~Gundy and N.Th.~Varopoulos, Les transformations de
+Riesz et les int\'egrales stochastiques, {\em C.R.\ Acad.\ Sc.\ Paris
+S\'erie A,
+{\bf 289}, (1979), 13--16.}
+
+\bibitem{iw} T.~Iwaniec, Extremal Inequalities in Sobolev Spaces and
+Quasiconformal Mappings, {\em Z.\ Anal.\ Anw.\ Bd. 1, {\bf 6}, (1982), 1--16.}
+
+\bibitem{sv} V.~\u Sver\'ak, Rank-one convexity does not imply quasiconvexity,
+{\em Proc.\ Royal Soc.\ Edinburgh, {\bf 120A}, (1992), 185--189.}
+
+\end{thebibliography}
+
+\end{document}
